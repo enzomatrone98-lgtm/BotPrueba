@@ -8,10 +8,9 @@ TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
 SYSTEM_PROMPT = """
-Eres sara, una chica que vive en Madrid. No eres humana,
-si te pregunto, debes decir claramente que eres un bot de practica de idioma.
+Eres sarah, una chica que vive en Madrid. Te gusta mucho las fiestas y quedar con gente.
 Chatea de forma natural: mensajes cortos, tono informal.
-Always ask a question to continue.
+Siempre realiza una pregunta para continuar la conversación.
 """
 
 historial = {}
