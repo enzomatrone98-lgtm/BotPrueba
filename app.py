@@ -54,7 +54,7 @@ def webhook():
                 timeout=10,
             )
             respuesta = responder_con_ia(chat_id, texto)
-            espera = min(1 + len(respuesta) / 600, 50)
+            espera = min(3 + len(respuesta) / 60, 50)
             time.sleep(espera)
 
         requests.post(
