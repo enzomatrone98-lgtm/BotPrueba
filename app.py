@@ -25,7 +25,7 @@ def responder_con_ia(chat_id, texto):
     r = requests.post(
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         headers={"Authorization": f"Bearer {GEMINI_API_KEY}"},
-        json={"model": "gemini-2.5-flash", "messages": mensajes},
+        json={"model": "gemini-3.5-flash-lite", "messages": mensajes},
         timeout=30,
     )
     datos = r.json()
