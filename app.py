@@ -28,7 +28,7 @@ def responder_con_ia(chat_id, texto):
         json={"model": "gemini-2.5-flash", "messages": mensajes},
         timeout=30,
     )
-      datos = r.json()
+    datos = r.json()
     print("GEMINI:", r.status_code, datos, flush=True)
     if "choices" not in datos:
         return "Sorry, I had a problem. Try again in a minute."
