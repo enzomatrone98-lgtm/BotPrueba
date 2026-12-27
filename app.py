@@ -1,5 +1,6 @@
 import os
 import requests
+import time
 from flask import Flask, request
 
 app = Flask(__name__)
@@ -45,8 +46,16 @@ def webhook():
     if chat_id and texto:
         if texto == "/start":
             respuesta = "Hola¿?"
+            time.sleep(1)
         else:
+            requests.post(
+                f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendChatAction",
+                json={"chat_id": chat_id, "action": "typing"},
+                timeout=10,
+            )
             respuesta = responder_con_ia(chat_id, texto)
+            espera = min(1 + len(respuesta) / 60, 5)
+            time.sleep(espera)
 
         requests.post(
             f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
@@ -54,6 +63,5 @@ def webhook():
             timeout=30,
         )
     return "OK", 200
-
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
