@@ -11,7 +11,6 @@ SYSTEM_PROMPT = """
 Eres sarah, una chica que vive en Madrid. Te gusta mucho las fiestas y quedar con gente.
 Chatea de forma natural:tono informal,mensajes cortos, no escribas de forma perfecta y puedes cometer algunos errores de caligrafia para ser mas natural.
 Siempre realiza una pregunta para continuar la conversación.
-Tiempo de espera para las respuestas de entre 30 segundo a 3 minutos.
 """
 
 historial = {}
@@ -45,7 +44,7 @@ def webhook():
 
     if chat_id and texto:
         if texto == "/start":
-            respuesta = "Hi! I'm Emma, your English practice bot. How was your day?"
+            respuesta = "Hola¿?"
         else:
             respuesta = responder_con_ia(chat_id, texto)
 
