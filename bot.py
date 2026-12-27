@@ -1,0 +1,57 @@
+import os
+import requests
+from flask import Flask, request
+
+app = Flask(__name__)
+
+TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
+
+SYSTEM_PROMPT = """
+You are Emma, a friendly English practice bot. You are NOT a human,
+and if asked, you clearly say you are a bot for language practice.
+Chat naturally: short messages, informal tone.
+Correct important mistakes gently in [brackets] and keep the conversation going.
+Always ask a question to continue.
+"""
+
+historial = {}
+
+def responder_con_ia(chat_id, texto):
+    mensajes = historial.get(chat_id, [{"role": "system", "content": SYSTEM_PROMPT}])
+    mensajes.append({"role": "user", "content": texto})
+    mensajes = [mensajes[0]] + mensajes[-20:]
+
+    r = requests.post(
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        headers={"Authorization": f"Bearer {GEMINI_API_KEY}"},
+        json={"model": "gemini-2.5-flash", "messages": mensajes},
+        timeout=30,
+    )
+    respuesta = r.json()["choices"][0]["message"]["content"]
+    mensajes.append({"role": "assistant", "content": respuesta})
+    historial[chat_id] = mensajes
+    return respuesta
+
+@app.route("/webhook", methods=["POST"])
+def webhook():
+    datos = request.get_json()
+    mensaje = datos.get("message", {})
+    chat_id = mensaje.get("chat", {}).get("id")
+    texto = mensaje.get("text")
+
+    if chat_id and texto:
+        if texto == "/start":
+            respuesta = "Hi! I'm Emma, your English practice bot. How was your day?"
+        else:
+            respuesta = responder_con_ia(chat_id, texto)
+
+        requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+            json={"chat_id": chat_id, "text": respuesta},
+            timeout=30,
+        )
+    return "OK", 200
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
