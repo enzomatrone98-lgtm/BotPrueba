@@ -55,7 +55,7 @@ def webhook():
             )
             respuesta = responder_con_ia(chat_id, texto)
             espera = min(1 + len(respuesta) / 60, 50)
-            time.sleep(80)
+            time.sleep(8)
 
         requests.post(
             f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
